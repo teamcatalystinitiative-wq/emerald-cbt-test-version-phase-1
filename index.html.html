@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emerald Digital Academy Premium CBT</title>
+<style>
+:root{
+  --emerald:#047857;--emerald2:#065f46;--gold:#f59e0b;--red:#dc2626;--blue:#2563eb;--green:#16a34a;--yellow:#facc15;--grey:#e5e7eb;--ink:#0f172a;--muted:#64748b;--card:rgba(255,255,255,.88);--shadow:0 22px 60px rgba(2,44,34,.18)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#ecfdf5 0%,#f8fafc 48%,#fff7ed 100%);color:var(--ink)}
+button,input{font:inherit}
+button{border:0;cursor:pointer;border-radius:14px;padding:12px 16px;font-weight:800;transition:.2s transform,.2s box-shadow,.2s opacity}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,var(--emerald),var(--emerald2));color:white;box-shadow:0 10px 24px rgba(4,120,87,.25)}
+.secondary{background:#eef2f7;color:#0f172a}
+.danger{background:linear-gradient(135deg,#ef4444,#991b1b);color:white;box-shadow:0 10px 24px rgba(220,38,38,.28)}
+.hero{background:radial-gradient(circle at top left,rgba(251,191,36,.3),transparent 34%),linear-gradient(135deg,#064e3b,#047857 55%,#022c22);color:white;padding:34px 18px 110px;border-bottom-left-radius:36px;border-bottom-right-radius:36px;box-shadow:var(--shadow)}
+.wrap{max-width:1180px;margin:auto}
+.brand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1;margin:0 0 12px}
+.sub{max-width:850px;color:#d1fae5;font-size:17px;line-height:1.6}
+.creator{margin-top:12px;color:#fef3c7;font-weight:800}
+.container{max-width:1180px;margin:-76px auto 40px;padding:0 16px}
+body.compact-mode .hero{display:block}
+body.compact-mode .container{margin:24px auto 40px;padding:0 16px}
+body.compact-mode .dashboard{position:sticky;top:0}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px);border-radius:26px;box-shadow:var(--shadow);padding:24px}
+.hidden{display:none!important}
+.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.bank{border:2px solid #d1fae5;background:white;border-radius:22px;padding:18px;cursor:pointer;transition:.2s}
+.bank:hover,.bank.selected{border-color:var(--emerald);box-shadow:0 14px 32px rgba(4,120,87,.16);transform:translateY(-2px)}
+.bank h3{margin:0 0 8px;color:#064e3b}
+.meta,.small{color:var(--muted);font-size:14px;line-height:1.5}
+.input-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:18px}
+input{border:1px solid #cbd5e1;border-radius:14px;padding:13px 14px;outline:0;background:white}
+input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(4,120,87,.1)}
+.dashboard{position:sticky;top:0;z-index:50;background:rgba(6,78,59,.94);color:white;backdrop-filter:blur(16px);box-shadow:0 14px 35px rgba(2,44,34,.22)}
+.dash-inner{max-width:1180px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1.2fr .8fr .9fr auto auto;gap:12px;align-items:center}
+.dash-item{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
+.dash-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#bbf7d0;font-weight:900}
+.timer{font-size:26px;font-weight:950;color:#fef3c7;text-align:center}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px}
+.question-card{min-height:470px}
+.qtext{font-size:22px;line-height:1.45;font-weight:850;margin:4px 0 22px;color:#052e16}
+.option{display:flex;gap:12px;align-items:flex-start;background:white;border:2px solid #e2e8f0;border-radius:18px;padding:14px;margin:11px 0;cursor:pointer;transition:.18s}
+.option:hover{border-color:#86efac;transform:translateX(2px)}
+.option.selected{border-color:var(--emerald);background:#dcfce7;box-shadow:0 10px 24px rgba(22,163,74,.13)}
+.letter{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e5e7eb;font-weight:950}
+.option.selected .letter{background:var(--emerald);color:white}
+.move-row{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.palette{position:sticky;top:94px;align-self:start}
+.palette h3{margin:0 0 6px;color:#064e3b}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:13px}
+.pbtn{aspect-ratio:1;padding:0;border-radius:13px;background:var(--grey);color:#111827;font-weight:950}
+.pbtn.visited{background:var(--yellow);color:#422006}
+.pbtn.answered{background:var(--green);color:white}
+.pbtn.current{background:var(--blue)!important;color:white!important;outline:3px solid rgba(37,99,235,.2)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.key{font-size:12px;background:#f8fafc;border-radius:12px;padding:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f;padding:13px;border-radius:16px;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.stat{background:white;border:1px solid #d1fae5;border-radius:20px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;color:#047857}
+.review-item{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:18px;margin:14px 0}
+.review-item.correct{border-left:7px solid var(--green)}
+.review-item.wrong{border-left:7px solid var(--red)}
+.review-item.unanswered{border-left:7px solid var(--gold)}
+.ans{padding:10px 12px;border-radius:13px;margin:7px 0;background:#f1f5f9}
+.ans.good{background:#dcfce7;border:1px solid #86efac}
+.ans.bad{background:#fee2e2;border:1px solid #fca5a5}
+.explain{background:#fffbeb;border:1px solid #fde68a;padding:13px;border-radius:15px;margin-top:10px;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.68);display:grid;place-items:center;z-index:100;padding:18px}
+.modalbox{background:white;border-radius:26px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow)}
+.modalbox h3{margin:0 0 12px;color:#064e3b}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+.footer{text-align:center;color:#065f46;padding:26px 10px;font-weight:700}
+@media(max-width:980px){.dash-inner{grid-template-columns:1fr 1fr}.dash-inner .danger{grid-column:1/-1}.exam-grid{grid-template-columns:1fr}.palette{position:static}.start-grid{grid-template-columns:1fr}.input-row{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{border-radius:0 0 24px 24px;padding-bottom:90px}.card{padding:18px;border-radius:22px}.dash-inner{grid-template-columns:1fr}.timer{text-align:left}.pgrid{grid-template-columns:repeat(5,1fr)}.qtext{font-size:19px}.move-row{flex-direction:column}.move-row button{width:100%}.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="badge">Emerald Digital Academy Premium CBT</span><span class="badge">Phase 1 Preview Build</span></div>
+    <h1>Emerald Digital Academy Premium CBT</h1>
+    <div class="sub">A premium Nigerian Civil Service Promotion Examination simulation for GL 7–16 officers. This Phase 1 build implements the complete CBT UI, timer, navigation, palette, dashboard, submission flow, sample question banks, scoring, and review system.</div>
+    <div class="creator">Created by: Jacinta Njideka Ewuzie • Powered by Emerald Digital Academy in partnership with Team Catalyst</div>
+  </div>
+</header>
+
+<div id="dashboard" class="dashboard hidden">
+  <div class="dash-inner">
+    <div class="dash-item"><span class="dash-label">Candidate</span><b id="dashName">Candidate</b></div>
+    <div class="dash-item"><span class="dash-label">Grade Level</span><b id="dashGrade">GL</b></div>
+    <div class="dash-item"><span class="dash-label">Progress</span><b id="dashProgress">0/50 Answered</b></div>
+    <div class="dash-item timer" id="dashTimer">25:00</div>
+    <button id="submitTopBtn" class="danger">Finish Exam</button>
+  </div>
+</div>
+
+<main class="container">
+  <section id="startScreen" class="card">
+    <h2>Candidate Access</h2>
+    <p class="meta">Enter candidate details and select a grade-level bank. Phase 1 is a test version: restart is allowed, fixed expiry is not enforced, and one-attempt lock is deferred to Phase 2.</p>
+    <div class="start-grid" id="bankCards"></div>
+    <div class="input-row">
+      <input id="candidateName" placeholder="Candidate full name" autocomplete="name" />
+      <input id="sessionPassword" placeholder="Session password: premium" />
+      <button id="startBtn" class="primary">Start Test</button>
+    </div>
+    <div class="notice">Test Version: restart is allowed, refresh is allowed, and live locks are disabled. Full live one-attempt, hard cutoff, and review-expiry controls will be added only after confirmation.</div>
+  </section>
+
+  <section id="examScreen" class="hidden">
+    <div class="exam-grid">
+      <article class="card question-card">
+        <div class="meta" id="questionMeta"></div>
+        <div class="qtext" id="questionText"></div>
+        <div id="optionsBox"></div>
+        <div class="move-row">
+          <button class="secondary" id="prevBtn">Previous</button>
+          <button class="secondary" id="nextBtn">Next</button>
+        </div>
+      </article>
+      <aside class="card palette">
+        <h3>Question Palette</h3>
+        <p class="small">Use the palette to jump directly to any question. Colour status updates instantly.</p>
+        <div class="pgrid" id="paletteGrid"></div>
+        <div class="legend">
+          <div class="key"><span class="dot" style="background:#e5e7eb"></span>Not Visited</div>
+          <div class="key"><span class="dot" style="background:#facc15"></span>Visited</div>
+          <div class="key"><span class="dot" style="background:#16a34a"></span>Answered</div>
+          <div class="key"><span class="dot" style="background:#2563eb"></span>Current</div>
+        </div>
+        <button class="secondary" id="restartBtn" style="width:100%;margin-top:16px">Restart Preview</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="reviewScreen" class="card hidden"></section>
+</main>
+
+<footer class="footer">Emerald Digital Academy Premium CBT • Phase 1 Development Build</footer>
+
+<div id="submitModal" class="modal hidden">
+  <div class="modalbox">
+    <h3>Confirm Final Submission</h3>
+    <div id="submitSummary"></div>
+    <div class="notice">After submission, this Phase 1 preview will show the full review. Phase 2 will enforce one-attempt lock and 5-minute review expiry.</div>
+    <div class="modal-actions">
+      <button class="secondary" id="returnBtn">Return to Exam</button>
+      <button class="danger" id="confirmSubmitBtn">Submit Examination</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONFIG={
+  platformName:"Emerald Digital Academy",
+  header:"Emerald Digital Academy Premium CBT",
+  creator:"Jacinta Njideka Ewuzie",
+  poweredBy:"Emerald Digital Academy in partnership with Team Catalyst",
+  sessionPassword:"premium",
+  examDurationMinutes:25,
+  reviewDurationMinutes:5,
+  phase:"TEST_VERSION_PHASE_1",
+  phase2LocksEnabled:false,
+  examStartTime:"2026-06-02T20:00:00+01:00",
+  examHardCutoff:"2026-06-02T20:45:00+01:00"
+};
+
+const bankProfiles={
+  "GL 7–10":{title:"Operational / Technical Level",focus:"Foundational knowledge, routine procedures, basic application, standard compliance, and practical task execution."},
+  "GL 12–14":{title:"Supervisory / Analytical Level",focus:"Supervision, interpretation, compliance judgement, workflow management, moderate scenario analysis, and problem-solving."},
+  "GL 15–16":{title:"Strategic / Executive Governance Level",focus:"Leadership judgement, institutional risk, accountability systems, ethical pressure, policy interpretation, control failures, and strategic oversight."}
+};
+
+function makeBank(gradeLevel,prefix,levelText){
+  const topics=[
+    ["Public service ethics","An officer discovers a minor procurement irregularity during routine work. What is the most appropriate first action?","Document the issue and report through the approved channel","Ignore it because the amount is small","Discuss it publicly before confirming facts","Destroy the file to protect colleagues","Transparent reporting protects public trust and due process."],
+    ["Record management","Which practice best supports accountability in an office registry?","Keeping complete, traceable and dated records","Keeping documents only in personal phones","Allowing verbal approvals without records","Discarding files after every meeting","Traceable records make decisions auditable and defensible."],
+    ["Time management","A candidate in a timed CBT should first focus on:","Answering known questions and returning to difficult ones","Spending all time on the first hard question","Ignoring the timer","Submitting without review","Good CBT strategy protects time and improves completion rate."],
+    ["Official communication","The strongest feature of a professional memo is:","Clarity, accuracy and proper routing","Emotional language","No subject line","Unverified rumours","Official communication must be clear, factual and properly routed."],
+    ["Service delivery","A citizen complains about delayed service. The best response is to:","Listen, verify the issue and guide them through the correct process","Dismiss the person immediately","Promise an illegal shortcut","Blame another department without checking","Service delivery requires courtesy, verification and lawful action."],
+    ["Confidentiality","Confidential government information should be shared only:","With authorised persons for official purposes","With friends after office hours","On social media for awareness","With anyone who asks politely","Confidentiality protects citizens, institutions and lawful processes."],
+    ["Compliance","A standard operating procedure is useful because it:","Promotes consistency and control","Removes all need for supervision","Allows staff to bypass rules","Replaces the law entirely","SOPs improve consistency, control and quality assurance."],
+    ["Teamwork","A productive team member should:","Communicate respectfully and complete assigned duties","Hide information from colleagues","Create rivalry deliberately","Refuse feedback","Respectful teamwork improves performance and accountability."],
+    ["Leadership","Responsible leadership is demonstrated by:","Taking decisions based on evidence, rules and public interest","Favouring friends always","Avoiding difficult decisions","Punishing honest feedback","Leadership in public service requires evidence, fairness and accountability."],
+    ["Risk control","Early identification of risk helps an organisation to:","Prevent or reduce damage before escalation","Hide all weaknesses forever","Stop planning","Avoid documentation","Risk identification supports prevention, mitigation and resilience."]
+  ];
+  let out=[];
+  for(let i=0;i<50;i++){
+    const t=topics[i%topics.length];
+    out.push({
+      id:`${prefix}-${String(i+1).padStart(2,"0")}`,
+      gradeLevel,
+      question:`${t[0]} (${levelText}): ${t[1]}`,
+      options:[t[2],t[3],t[4],t[5]],
+      correctAnswer:t[2],
+      explanation:`${t[6]} This sample item belongs to ${gradeLevel} and can be replaced with final course-specific content.`
+    });
+  }
+  return out;
+}
+
+const QUESTION_BANK=[
+  ...makeBank("GL 7–10","GL710","Operational"),
+  ...makeBank("GL 12–14","GL1214","Supervisory"),
+  ...makeBank("GL 15–16","GL1516","Strategic")
+];
+
+let state={
+  candidateName:"",
+  gradeLevel:"",
+  questions:[],
+  answers:{},
+  visited:{},
+  currentIndex:0,
+  startTime:null,
+  endTime:null,
+  submitted:false,
+  submittedAt:null,
+  reviewing:false
+};
+let timerId=null;
+
+const $=id=>document.getElementById(id);
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function formatTime(ms){const s=Math.max(0,Math.ceil(ms/1000));return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
+function save(){localStorage.setItem("eda_phase1_preview_state",JSON.stringify(state))}
+function load(){try{const x=JSON.parse(localStorage.getItem("eda_phase1_preview_state"));if(x && x.startTime && !x.submitted){state=x;return true}}catch(e){}return false}
+function clearSaved(){localStorage.removeItem("eda_phase1_preview_state")}
+
+function renderBankCards(){
+  $("bankCards").innerHTML=Object.entries(bankProfiles).map(([gl,p])=>`<div class="bank" data-gl="${gl}"><h3>${gl}</h3><b>${p.title}</b><p class="meta">${p.focus}</p></div>`).join("");
+  document.querySelectorAll(".bank").forEach(card=>card.onclick=()=>{
+    state.gradeLevel=card.dataset.gl;
+    document.querySelectorAll(".bank").forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+  });
+}
+
+function startExam(){
+  const name=$("candidateName").value.trim();
+  const pass=$("sessionPassword").value.trim();
+  if(!name){alert("Please enter candidate full name.");return}
+  if(!state.gradeLevel){alert("Please select a grade-level bank.");return}
+  if(pass!==CONFIG.sessionPassword){alert("Invalid session password for this preview. Use: premium");return}
+  const raw=QUESTION_BANK.filter(q=>q.gradeLevel===state.gradeLevel);
+  const randomized=shuffle(raw).map(q=>{
+    const opts=shuffle(q.options);
+    return {...q,options:opts,correctIndex:opts.indexOf(q.correctAnswer)};
+  });
+  state={...state,candidateName:name,questions:randomized,answers:{},visited:{0:true},currentIndex:0,startTime:Date.now(),endTime:Date.now()+CONFIG.examDurationMinutes*60*1000,submitted:false,submittedAt:null,reviewing:false};
+  save();
+  renderExam();
+}
+
+function renderExam(){
+  document.body.classList.add("compact-mode");
+  $("startScreen").classList.add("hidden");
+  $("reviewScreen").classList.add("hidden");
+  $("examScreen").classList.remove("hidden");
+  $("dashboard").classList.remove("hidden");
+  markVisited(state.currentIndex);
+  renderQuestion();
+  renderPalette();
+  updateDashboard();
+  startTimer();
+}
+
+function markVisited(i){state.visited[i]=true;save()}
+
+function renderQuestion(){
+  const q=state.questions[state.currentIndex];
+  $("questionMeta").textContent=`Question ${state.currentIndex+1} of ${state.questions.length}`;
+  $("questionText").textContent=q.question;
+  $("optionsBox").innerHTML=q.options.map((opt,i)=>{
+    const selected=state.answers[state.currentIndex]===i;
+    return `<div class="option ${selected?"selected":""}" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;
+  }).join("");
+  document.querySelectorAll(".option").forEach(o=>o.onclick=()=>{
+    state.answers[state.currentIndex]=Number(o.dataset.i);
+    save();
+    renderQuestion();
+    renderPalette();
+    updateDashboard();
+  });
+  $("prevBtn").disabled=state.currentIndex===0;
+  $("nextBtn").disabled=state.currentIndex===state.questions.length-1;
+}
+
+function renderPalette(){
+  $("paletteGrid").innerHTML=state.questions.map((_,i)=>{
+    let cls="";
+    if(state.answers[i]!==undefined) cls="answered";
+    else if(state.visited[i]) cls="visited";
+    if(i===state.currentIndex) cls+=" current";
+    return `<button class="pbtn ${cls}" data-i="${i}">${i+1}</button>`;
+  }).join("");
+  document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{
+    state.currentIndex=Number(b.dataset.i);
+    markVisited(state.currentIndex);
+    renderQuestion();
+    renderPalette();
+    updateDashboard();
+  });
+}
+
+function updateDashboard(){
+  const answered=Object.keys(state.answers).length;
+  $("dashName").textContent=state.candidateName || "Candidate";
+  $("dashGrade").textContent=state.gradeLevel || "GL";
+  $("dashProgress").textContent=`${answered}/${state.questions.length} Answered`;
+  $("dashTimer").textContent=formatTime(state.endTime-Date.now());
+}
+
+function startTimer(){
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    updateDashboard();
+    if(Date.now()>=state.endTime){submitExam(true)}
+  },500);
+}
+
+function move(delta){
+  const next=state.currentIndex+delta;
+  if(next<0||next>=state.questions.length)return;
+  state.currentIndex=next;
+  markVisited(next);
+  renderQuestion();
+  renderPalette();
+  updateDashboard();
+}
+
+function openSubmitModal(){
+  const total=state.questions.length;
+  const answered=Object.keys(state.answers).length;
+  const unanswered=total-answered;
+  $("submitSummary").innerHTML=`<div class="summary" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><b>${total}</b>Total Questions</div><div class="stat"><b>${answered}</b>Answered</div><div class="stat"><b>${unanswered}</b>Unanswered</div><div class="stat"><b>${formatTime(state.endTime-Date.now())}</b>Time Remaining</div></div>`;
+  $("submitModal").classList.remove("hidden");
+}
+
+function classify(p){
+  if(p>=80)return"Excellent";
+  if(p>=70)return"Very Good";
+  if(p>=60)return"Good";
+  if(p>=50)return"Fair";
+  return"Needs Improvement";
+}
+
+function calculate(){
+  let correct=0,wrong=0,unanswered=0;
+  state.questions.forEach((q,i)=>{
+    if(state.answers[i]===undefined) unanswered++;
+    else if(q.options[state.answers[i]]===q.correctAnswer) correct++;
+    else wrong++;
+  });
+  const percent=Math.round((correct/state.questions.length)*100);
+  return{correct,wrong,unanswered,percent,classification:classify(percent)};
+}
+
+function submitExam(auto=false){
+  if(state.submitted)return;
+  clearInterval(timerId);
+  state.submitted=true;
+  state.submittedAt=Date.now();
+  state.autoSubmitted=auto;
+  save();
+  $("submitModal").classList.add("hidden");
+  renderReview();
+}
+
+function renderReview(){
+  document.body.classList.add("compact-mode");
+  const r=calculate();
+  $("dashboard").classList.add("hidden");
+  $("examScreen").classList.add("hidden");
+  $("startScreen").classList.add("hidden");
+  $("reviewScreen").classList.remove("hidden");
+  $("reviewScreen").innerHTML=`
+    <h2>Examination Review</h2>
+    <p class="meta">Candidate: <b>${state.candidateName}</b> • Grade Level: <b>${state.gradeLevel}</b> • ${state.autoSubmitted?"Auto-submitted at 00:00":"Submitted by candidate"}</p>
+    <div class="summary">
+      <div class="stat"><b>${r.percent}%</b>Score</div>
+      <div class="stat"><b>${r.correct}</b>Correct</div>
+      <div class="stat"><b>${r.wrong}</b>Wrong</div>
+      <div class="stat"><b>${r.unanswered}</b>Unanswered</div>
+      <div class="stat"><b>${r.classification}</b>Performance</div>
+    </div>
+    <div class="notice">Phase 1 review is available for testing. Phase 2 will enforce 5-minute review expiry and permanent lock.</div>
+    ${state.questions.map((q,i)=>{
+      const ans=state.answers[i];
+      const picked=ans===undefined?null:q.options[ans];
+      const ok=picked===q.correctAnswer;
+      const cls=ans===undefined?"unanswered":ok?"correct":"wrong";
+      return `<div class="review-item ${cls}">
+        <b>Question ${i+1}</b>
+        <p>${q.question}</p>
+        ${q.options.map((o,j)=>{
+          let c=o===q.correctAnswer?"good":(j===ans && !ok?"bad":"");
+          return `<div class="ans ${c}"><b>${String.fromCharCode(65+j)}.</b> ${o}</div>`
+        }).join("")}
+        <p><b>Your answer:</b> ${picked??"Unanswered"}</p>
+        <p><b>Correct answer:</b> ${q.correctAnswer}</p>
+        <div class="explain"><b>Explanation:</b> ${q.explanation}</div>
+      </div>`
+    }).join("")}
+    <button class="primary" onclick="restartPreview()">Restart Preview</button>`;
+}
+
+function restartPreview(){
+  clearInterval(timerId);
+  clearSaved();
+  location.reload();
+}
+
+$("startBtn").onclick=startExam;
+$("prevBtn").onclick=()=>move(-1);
+$("nextBtn").onclick=()=>move(1);
+$("submitTopBtn").onclick=openSubmitModal;
+$("returnBtn").onclick=()=>$("submitModal").classList.add("hidden");
+$("confirmSubmitBtn").onclick=()=>submitExam(false);
+$("restartBtn").onclick=restartPreview;
+
+renderBankCards();
+if(load()){
+  state.endTime=Math.max(state.endTime, Date.now()+1000);
+  renderExam();
+}
+</script>
+</body>
+</html>
